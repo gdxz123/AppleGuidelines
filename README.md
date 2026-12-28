@@ -1,1104 +1,1322 @@
-# AppleGuidelines
+<a id="top"></a>
 
-[苹果官方通用审核条款](https://developer.apple.com/cn/app-store/review/guidelines/)
+**English**　·　[简体中文](README.zh-CN.md)
 
-## 苹果AppSotre审核潜规则总结（针对中国区）
+![AppleGuidelines](assets/cover.svg)
 
-### AppStore审核流程
+# App Store Review Field Guide
 
-经验推测流程：
+Find a rejection by topic, read the original review message and see how developers responded. These cases focus on the App Store in mainland China.
 
-1、应用提审后进入Wait for review状态，等待审核；
+> [!NOTE]
+> This independent archive includes older policies and personal observations. Check [Apple’s current guidelines](https://developer.apple.com/app-store/review/guidelines/) and local requirements before relying on age ratings, payment rules or licensing details.
 
-2、进入In Review状态时开始审核 
+<a id="guide-index"></a>
 
-​		2.1  先机器审核（进行代码、素材扫描），评估应用是否能安装运行，有无使用私有API，有无使用黑名单的SDK，素材有无抄袭其他应用(素材比对通过md5值)，有无使用黑名单技术等等，如果有明显违规会直接拒绝；
+## Contents
 
-​		2.2  进入人工审核阶段，检测UI交互是否合规，检查应用商业逻辑是否符合生态，检查内容；
+| Submission and review | App categories | Payments and other topics |
+| :--- | :--- | :--- |
+| [Review process](#review) | [Live streaming](#live) | [Payments and IAP](#payments) |
+| [Reviewer access](#access) | [Social apps](#social) | [Sign-in options](#login) |
+| [Build and compatibility](#build) | [Blockchain](#blockchain) | [Hardware demos](#hardware) |
+| [Privacy and permissions](#privacy) | [Finance](#finance) | [Games](#games) |
+| [Design and metadata](#design) | [VPN](#vpn) | [Duplicate apps](#duplicates) |
+| [Trust and distribution](#conduct) | [Lotteries and contests](#lottery) | [Account enforcement](#enforcement) |
+| [Children](#kids) | [Shopping](#store) | [Official guidelines](https://developer.apple.com/app-store/review/guidelines/) |
 
-3、审核结果
+**Find a guideline**　[2.1](#case-334) · [2.3.3](#case-379) · [3.1.1](#case-970) · [4.2](#case-258) · [4.3](#case-1082) · [5.1.1](#case-291)
 
-​		3.1  审核通过则进入In Ready状态，等待发布
+---
 
-​		3.2  拒绝通过则会给出理由，有时一些拒绝不会给出原因，他会让你自查，最好记录审核账号的操作路径，方便拒绝后看审核人员用了哪些功能路径，来推测拒绝的原因。
+<a id="review"></a>
 
-### 苹果审核指南：
+## Review process
 
-### 通用条款
+[简体中文](README.zh-CN.md#review) · [Back to contents](#guide-index)
 
-- 被拒分两种类型，第一种是元数据被拒(Meta Data)，第二种是(Binary Data)；元数据主要iTunes connect上的应用资料填写问题，Binary Data主要是提审的包存在问题
+<a id="case-7"></a>
 
-***
+### What happens after submission?
 
-- 有账号体系则需要有不依赖第三方的登录注册功能，目前要求有账号登录功能则一定要接入提供sigin with apple，且设计logo 文案都需要按照官方要求，这是为了保护用户数据隐私
+The author inferred three stages from submission outcomes. Apple’s internal checks and their order were never confirmed.
 
+1. **Waiting for Review** — The build joins the queue.
+2. **In Review** — The author suspected automated checks for launch failures, private APIs, flagged SDKs and matching assets, followed by a human review of interactions, content and the business model.
+3. **Decision** — An accepted build moves toward release. If a rejection is vague, retrace the demo account’s steps using privacy-preserving diagnostics and ask which path failed.
 
-Guideline 4.2.3 - Design - Minimum Functionality
+<a id="case-29"></a>
 
-We were required to install QQ before we could use your app. Apps should be able to run on launch, without requiring additional apps to be installed.Next StepsTo resolve this issue, please revise your app to ensure that users can use it upon launch. If your app requires authentication before use, please use methods that can authenticate users from within your app.
+### Metadata or binary?
 
-翻译:
+The notes distinguish issues in the listing (then managed in iTunes Connect) from defects in the submitted build. Check the message before rebuilding. In the background location example below, editing every localized description was enough.
 
-指南4.2.3 — 设计 — 最低功能
+---
 
-我们必须先安装QQ，然后才能使用您的应用程序。应用程序应该能够在启动时运行，而不需要安装其他应用程序。下一步要解决此问题，请修改您的应用程序，以确保用户可以在启动时使用它。如果您的应用程序在使用前需要进行身份验证，请使用可以在应用程序中对用户进行身份验证的方法。(目前有账号登录功能都一定要接入提供sigin with apple)
+<a id="access"></a>
 
-***
+## Reviewer access
 
-- 有账号体系则需有用户隐私协议
+[简体中文](README.zh-CN.md#access) · [Back to contents](#guide-index)
 
-***
+<a id="case-33"></a>
 
-- 不可使用苹果私有API，苹果私有API有工具可以进行代码检测。
+### A dependency on QQ
 
-Guideline 3.3.1
+Review stopped at launch because QQ was missing. Test sign-in on a clean device without social apps installed. The author suggested an independent account flow and Sign in with Apple.
 
-Applications may only use Documented APIs in manner prescribed by Apple and must not use or call any private APIs.
+<details>
+<summary>Read the archived message</summary>
 
-翻译:
+> **Guideline 4.2.3 - Design - Minimum Functionality**
+>
+> We were required to install QQ before we could use your app. Apps should be able to run on launch, without requiring additional apps to be installed. Next Steps — To resolve this issue, please revise your app to ensure that users can use it upon launch. If your app requires authentication before use, please use methods that can authenticate users from within your app.
 
-指南 3.3.1
+</details>
 
-应用程序只能按照苹果公司规定的方式使用文档化API，不得使用或调用任何私有API。
+<a id="case-116"></a>
 
-***
+### Demo credentials
 
-- 不支持ipv6网络访问，美国地区需要支持IPv6，需把审核地区设置成中国即可，这样审核会不要求IPV6，应该是因为IPV6在美国覆盖率很高，审核人员的网络可能就是IPV6，导致他体验不了APP，所以要求APP在IPV6覆盖率高的国家上架时要求支持，但中国地区不强制要求。
+Registration failed during review. Supply a working account with access to every feature being evaluated.
 
-Guideline 2.1 - Performance - App Completeness
+<details>
+<summary>Read the archived message</summary>
 
-We discovered one or more bugs in your app when reviewed on iPad running iOS 12.0.0 on Wi-Fi connected to an IPv6 network.
+> **Guideline 2.1 - Information Needed**
+>
+> We have started the review of your app, but we were unable to successfully register for an in-app account. In order for us to review your app, please provide a demo account so that we may fully assess your app's features.Specifically, we need a company name to log in.
 
-翻译:
+</details>
 
-指南2.1-性能-应用程序完整性
+<a id="case-254"></a>
 
-当我们在连接到IPv6网络的Wi-Fi上运行iOS 12.0.0的iPad上进行审查时，发现您的应用程序中有一个或多个错误。
+### SMS verification
 
-***
+A reviewer may have no local mobile number. Test the demo login from a fresh installation without relying on a code sent to a team member.
 
-- 版权问题，不要使用明显有版权争议的素材资源、如emoji、苹果logo、美国电影等 如：
+<a id="case-320"></a>
 
-[开发者注意 苹果禁止在App设计中使用emoji](https://www.feng.com/iPhone/news/2018-02-05/_696078.shtml)
+### Missing instructions
 
-[苹果审核版权与商标使用条款](https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html)
+When a feature is hard to find, include the exact steps in Review Notes. The author used flowcharts and a video link to answer follow-up questions.
 
-***
+<details>
+<summary>Read the archived message</summary>
 
-- APP提审图5.8寸的介绍页需要有刘海屏的设计
+> **Guideline 2.1 - Information Needed**
+>
+> We have started the review of your app, but we are not able to continue because we need additional information about your app.
 
-Guideline 2.3.3 - Performance - Accurate Metadata
+</details>
 
-Upon further review, your screenshot(s) for iPhone 5.8'' does not reflect the app in use on iPhoneX.
+<a id="case-334"></a>
 
-翻译:
+### Six questions about paid features
 
-指南2.3.3 — 表现 — 准确的元数据
+Prepare a short description of the product and its main features. Explain who pays, where purchases happen, which previous purchases are accessible and what unlocks without in-app purchase (IAP).
 
-经进一步审查，您的iPhone 5.8寸的屏幕截图并未反映是在iPhone X上正在使用的应用程序，一般就是刘海屏需要展示出来。
+<details>
+<summary>Read the archived message</summary>
 
-***
+> **Guideline 2.1 - Information Needed**
+>
+> We’re looking forward to completing the review of your app, but we need more information to continue.
+>
+> **Next Steps**
+>
+> Please provide detailed answers to the following questions in your reply to this message in App Store Connect:
+>
+> 1. What is the concept of the app?
+>
+> 2. What are the main features of the app?
+>
+> 3. Who are the users that will use the paid content and features in the app?
+>
+> 4. Where can users purchase the content and features that can be accessed in the app?
+>
+> 5. [Translated from the Chinese notes] Which previously purchased content and features can users access in the app?
+>
+> 6. What paid content, subscriptions, or features are unlocked within your app that do not use in-app purchase?
 
-- 审核人员大部分用iPad进行审核，APP需要在ipad里正常使用，（可能iPad成本便宜而且屏幕大）
+</details>
 
-Guideline 2.4.1 - Performance - Hardware Compatibility
+<a id="case-393"></a>
 
-We noticed that your app did not run at iPhone resolution when reviewed on iPad running iOS 12.0.0. Please see attached screenshots for details.
+### Invitation-only registration
 
-翻译:
+In this case, a mandatory invitation code blocked public registration. Explain the intended audience and check whether the distribution method fits it.
 
-指南2.4.1 - 表现 - 硬件兼容性
+<details>
+<summary>Read the archived message</summary>
 
-我们注意到，在运行iOS 12.0.0的iPad上查看时，您的应用程序没有以iPhone分辨率运行。有关详细信息，请参阅所附的屏幕截图。
+> **Guideline 2.3 - Performance**
+>
+> Your app arbitrarily restrict users by requiring invitation code to register, which is not allowed on the App Store.We’ve attached screenshot(s) for your reference.
+>
+> **Next Steps**
+>
+> Please revise your app to remove any functionality that limits who can use the app.
 
-***
+</details>
 
-- 有账号体系需要提供审核账号
+---
 
-Guideline 2.1 - Information Needed
+<a id="build"></a>
 
-We have started the review of your app, but we were unable to successfully register for an in-app account. In order for us to review your app, please provide a demo account so that we may fully assess your app's features.Specifically, we need a company name to log in.
+## Build and compatibility
 
-翻译:
+[简体中文](README.zh-CN.md#build) · [Back to contents](#guide-index)
 
-指南2.1 - 所需信息
+<a id="case-52"></a>
 
-我们已开始审核您的应用，但无法成功注册应用内帐户。为了便于我们审核您的应用，请提供一个审核账户，以便我们全面评估您应用的功能。具体来说，你的应用需要一个公司名称才能登录(但是我们没有)。
+### Private APIs
 
-***
+Check the app and its dependencies for calls to undocumented APIs. The cited agreement restricted use to documented interfaces and their intended purposes.
 
-- 保护未成年用户隐私，注意儿童隐私，在没有“家长明确同意”的情况下，禁止应用收集13岁以下儿童的个人资料
+<details>
+<summary>Read the archived message</summary>
 
-***
+> **Guideline 3.3.1**
+>
+> Applications may only use Documented APIs in manner prescribed by Apple and must not use or call any private APIs.
 
-- 用户隐私数据收集弹框出现时，需要先调用App Tracking Transparency
+</details>
 
-***
-  Guideline 5.1.2 - Legal - Privacy - Data Use and Sharing
-  
-  The app privacy information you provided in App Store Connect indicates you collect data in order to track the user, including Emails or Text Messages, User ID, Purchase History, Phone Number, Precise Location, Email Address, Name, and Coarse Location. However, you do not use App Tracking Transparency to request the user's permission before tracking their activity.
-  Starting with iOS 14.5, apps on the App Store need to receive the user’s permission through the AppTrackingTransparency framework before collecting data used to track them. This requirement protects the privacy of App Store users.
-  Next Steps
-  Here are two ways to resolve this issue:
+<a id="case-66"></a>
 
-  \- If you do not currently track, or decide to stop tracking, update your app privacy information in App Store Connect. You must have the Account Holder or Admin role to update app privacy information.
+### IPv6 connectivity
 
-  \- If you track users, you must implement App Tracking Transparency and request permission before collecting data used to track. When you resubmit, indicate in the Review Notes where the permission request is located.
-  
-  翻译：
+A reviewer encountered bugs on an iPad running iOS 12 over IPv6 Wi-Fi. Reproduce the network conditions. The author’s theory about differences between storefronts was unverified.
 
-  指南5.1.2 - 法律 - 隐私 - 数据使用和共享
+<details>
+<summary>Read the archived message</summary>
 
-  您在 App Store Connect 中提供的应用程序隐私信息表明您收集数据以跟踪用户，包括电子邮件或短信、用户 ID、购买历史、电话号码、精确位置、电子邮件地址、姓名和粗略位置。但是，在跟踪用户的活动之前，您不会使用 App Tracking Transparency 来请求用户的许可。
-  从 iOS 14.5 开始，App Store 上的应用程序在收集用于跟踪它们的数据之前需要通过 AppTrackingTransparency 框架获得用户的许可。此要求保护 App Store 用户的隐私。
-  下一步
-  以下是解决此问题的两种方法：
-  
-  \- 如果您当前不跟踪或决定停止跟踪，请在 App Store Connect 中更新您的应用程序隐私信息。您必须具有帐户持有人或管理员角色才能更新应用隐私信息。
+> **Guideline 2.1 - Performance - App Completeness**
+>
+> We discovered one or more bugs in your app when reviewed on iPad running iOS 12.0.0 on Wi-Fi connected to an IPv6 network.
 
-  \- 如果您跟踪用户，则必须实施 App Tracking Transparency 并在收集用于跟踪的数据之前请求许可。当您重新提交时，请在审查说明中指明权限请求所在的位置
+</details>
 
-***
+<a id="case-102"></a>
 
-- APP如果有下载比较大的资源，需要提前告知提醒用户下载内容大小
+### iPhone resolution on iPad
 
-***
+The author frequently received iPad screenshots. Check layout, text and controls at iPhone resolution on iPad.
 
-- 如果没有定位、后台播放等功能，不可开通相关权限，收集用户隐私信息；如果需要后台持续开启定位功能，则需要说明开启后台定位功能的理由跟增加电池寿命声明：“后台定位会导致电池寿命减少”
+<details>
+<summary>Read the archived message</summary>
 
-Guideline 2.16 Details
-Multitasking Apps may only use background services for their intended purposes: VoIP, audio playback, location, task completion, local notifications, etc.
+> **Guideline 2.4.1 - Performance - Hardware Compatibility**
+>
+> We noticed that your app did not run at iPhone resolution when reviewed on iPad running iOS 12.0.0. Please see attached screenshots for details.
 
-Your app uses the Location Background mode but does not include the required "battery use" disclaimer in your Application Description.
+</details>
 
-翻译:
+<a id="case-238"></a>
 
-指南2.16 - 细节
+### Compatibility mode
 
-您的应用程序使用 Location Background 模式，但未在您的应用程序描述中包含所需的“电池使用”免责声明。
+A second report involved iOS 11.0.3. Walk through every interaction in compatibility mode, including screens behind login.
 
-Next Steps
+<details>
+<summary>Read the archived message</summary>
 
-Please add the following disclaimer to your Application Description:
+> **Guideline 2.4.1 - Performance - Hardware Compatibility**
+>
+> We noticed that your app did not run at iPhone resolution when reviewed on iPad running iOS 11.0.3. Please see attached screenshots for details.
+>
+> **Next Steps**
+>
+> To resolve this issue, please revise your app to ensure it runs as expected and displays properly at iPhone resolution on iPad. Even if your app was developed specifically for iPhone, users should still be able to use your app on iPad.)
 
-"Continued use of GPS running in the background can dramatically decrease battery life."
-Since your iTunes Connect Application State is Metadata Rejected, we do NOT require a new binary. To revise the metadata, visit iTunes Connect to select your app and revise the desired metadata values. Once you’ve completed all changes, click the “Submit for Review” button at the top of the App Information page.
+</details>
 
-NOTE: Please be sure to make any metadata changes to all App Localizations by selecting each specific localization and making appropriate changes.) 
+<a id="case-627"></a>
 
-***
+### An iPad installation failure
 
-- APP功能太少，会给苹果委婉拒绝并提示用网页开发，解决方案是加入手机原生硬件相关功能，增大需要上APP的说服力，如相机来扫一扫，手机相册读取照片，等等
+Review flagged `UIRequiredDeviceCapabilities` in `Info.plist`. The team checked the settings and recorded a successful TestFlight install on a physical iPad. Review passed that evening after they shared the recording. The cause remained unclear.
 
-Guideline 4.2.2 - Design - Minimum Functionality
-We noticed that your app only includes links, images, or content aggregated from the Internet with limited or no native iOS functionality. Although this content may be curated from the web specifically for your users, since it does not sufficiently differ from a mobile web browsing experience, it is not appropriate for the App Store.
+<details>
+<summary>Read the correspondence</summary>
 
-翻译:
+> **Guideline 2.3 - Performance - Accurate Metadata**
+>
+> We were unable to install the app on iPad. The UIRequiredDeviceCapabilities key in the Info.plist is set in such a way that the app will not install on an iPad .
+>
+> **Developer reply**
+>
+> Dear app review team:
+>
+> Thank you for your patient work.
+>
+> We had tested our app on iPad and we had successfully installed the app on iPad. We recorded a video to show the installation process. The video url is xxxxx(youtube url).  Could you tell us the specific iPad model and system version which were unable to install our app. We will modify the app immediately. Thank you very much.
+>
+> Best wishes for you.
 
-指南4.2.2 — 设计 — 最低功能
+</details>
 
-我们注意到您的应用程序仅包含从 Internet 聚合的链接、图像或内容，并且本地 iOS 功能有限或没有。尽管此内容可能是专门为您的用户从网络上精选出来的，但由于它与移动网络浏览体验没有太大区别，因此不适合 App Store。
+<a id="case-163"></a>
 
-***
+### Large downloads
 
-- 应用不可出现预敬请期待、发布、试验、测试、test、beta、trial等不稳定版本字眼
+Show the size of a substantial resource download before it begins so users can decide whether to proceed.
 
-Guideline 2.2 - Performance - Beta Testing
+<a id="case-204"></a>
 
-Your app appears to be a pre-release, test, or trial version with a limited feature set. Apps that are created for demonstration or trial purposes are not appropriate for the App Store.
-Please see attached screenshots for details.
-Next Steps
-To resolve this issue, please complete, remove, or fully configure any partially implemented features. Additionally, remove all references to "demo," "trial," "beta," or "test" in your app description, app icon, screenshots, previews, release notes, and binary. 
+### Unfinished features
 
-翻译: 
+Finish or remove partial features. Look for stale “coming soon,” “test,” “beta” and “trial” text in the binary, icon, screenshots, previews, release notes and description.
 
-指南2.2 — 表现 — Beta测试
+<details>
+<summary>Read the archived message</summary>
 
-您的应用程序似乎是预发布、测试或试用版，具有有限的功能集。为演示或试用目的创建的应用程序不适合应用商店。
-有关详细信息，请参阅所附的屏幕截图。
-接下来的步骤
-若要解决此问题，请完成、删除或完全配置任何部分实现的功能。此外，请删除应用程序描述、应用程序图标、屏幕截图、预览、发布说明和二进制文件中对“演示”、“demo”、“试用版”、“trial”、“测试版”、“beta”、“test”或“测试”的所有引用。
+> **Guideline 2.2 - Performance - Beta Testing**
+>
+> Your app appears to be a pre-release, test, or trial version with a limited feature set. Apps that are created for demonstration or trial purposes are not appropriate for the App Store.
+>
+> Please see attached screenshots for details.
+>
+> **Next Steps**
+>
+> To resolve this issue, please complete, remove, or fully configure any partially implemented features. Additionally, remove all references to "demo," "trial," "beta," or "test" in your app description, app icon, screenshots, previews, release notes, and binary.
 
-***
+</details>
 
-- APP内不可自己检测更新或引导下载第三方APP，APP如果做了检测更新应该引导用户跳到App Store进行更新
+<a id="case-224"></a>
 
-Guideline 4.0 - Design
+### Update prompts
 
-Your app includes an update button or alerts the user to update the app, but the update button or alert does not link directly to the app's page on the App Store.
+The update alert failed to open the app’s own App Store page. Check the destination and remove prompts that steer users to an unrelated download.
 
-翻译: 
+<details>
+<summary>Read the archived message</summary>
 
-指南4.0 - 设计
+> **Guideline 4.0 - Design**
+>
+> Your app includes an update button or alerts the user to update the app, but the update button or alert does not link directly to the app's page on the App Store.
 
-您的应用包含更新按钮或提醒用户更新应用，但更新按钮或提醒并未直接链接到 App Store 中应用的页面。
+</details>
 
-***
+<a id="case-429"></a>
 
-- 目前审核人员主要在iPad上进行审核，即使app不兼容iPad也要保证app的UI交互在iPad上能正常进行
+### Executable downloads
 
-Guideline 2.4.1 - Performance - Hardware Compatibility
+The reviewer associated `itms-services` with installing executable code. Check distribution links and remove enterprise installation paths from the store build.
 
-We noticed that your app did not run at iPhone resolution when reviewed on iPad running iOS 11.0.3. Please see attached screenshots for details.
-Next Steps
-To resolve this issue, please revise your app to ensure it runs as expected and displays properly at iPhone resolution on iPad. Even if your app was developed specifically for iPhone, users should still be able to use your app on iPad.)
+<details>
+<summary>Read the archived message</summary>
 
-翻译:
+> **Guideline 2.5.2 - Performance - Software Requirements**
+>
+> During review, your app installed or launched executable code, which is not permitted on the App Store. Specifically, your app uses the itms-services URL scheme to install an app.
 
-指南2.4.1 - 性能 - 硬件兼容性
+</details>
 
-我们注意到，在运行 iOS 11.0.3 的 iPad 上审核时，您的应用程序无法以 iPhone 分辨率运行。有关详细信息，请参阅随附的屏幕截图。
+<a id="case-507"></a>
 
-***
+### Packaging scripts
 
-- 要手机号验证码登录的APP，提审时，需要提供审核账号给审核人员，审核人员不会走注册账号的流程，避免审核人员信息泄漏
+The author kept enterprise packaging scripts separate from the App Store project to avoid confusion about the distribution channel.
 
-***
+---
 
-- 提审的APP要有一定的功能，如果都是H5页面，苹果会拒绝，要求你要网页做
+<a id="privacy"></a>
 
-Guideline 4.2.2 - Design - Minimum Functionality 
+## Privacy and permissions
 
-We noticed that your app only includes links, images, or content aggregated from the Internet with limited or no native iOS functionality. Although this content may be curated from the web specifically for your users, since it does not sufficiently differ from a mobile web browsing experience, it is not appropriate for the App Store.
+[简体中文](README.zh-CN.md#privacy) · [Back to contents](#guide-index)
 
-翻译: 
+<a id="case-48"></a>
 
-指南4.2.2 — 设计 — 最少功能
+### Privacy policy
 
-我们注意到，您的应用程序只包括链接、图像或从互联网聚合的内容，并且本地iOS功能有限或没有。尽管这些内容可能是专门为您的用户从网络上策划的，但由于它与移动网络浏览体验没有足够的区别，因此这个软件不适合App Stroe。
+The author included a privacy policy for apps with accounts. Compare its description of data collection with what the app and its SDKs actually do.
 
-Guideline 4.2 - Design - Minimum Functionality
+<a id="case-134"></a>
 
-Thank you for your resubmission and making the changes. We found that the usefulness of your app is limited by the miniaml amount of content or features it includes. Specifically, your app only provides a code contest without other account-based or iOS user interactive features.)
+### App Tracking Transparency
 
-翻译: 
+In this iOS 14.5 example, the privacy labels indicated tracking. The reviewer offered two paths. Correct inaccurate disclosures if there is no tracking, or request permission before collecting data for tracking and explain where the prompt appears.
 
-指南4.2 — 设计 — 最少功能
+<details>
+<summary>Read the archived message</summary>
 
-感谢您重新提交并做出更改。我们发现，您的应用程序的有用性受到其包含的内容或功能的微小数量的限制。具体来说，您的应用程序只提供代码竞赛，没有其他基于帐户系统或iOS用户交互功能。
+> **Guideline 5.1.2 - Legal - Privacy - Data Use and Sharing**
+>
+> The app privacy information you provided in App Store Connect indicates you collect data in order to track the user, including Emails or Text Messages, User ID, Purchase History, Phone Number, Precise Location, Email Address, Name, and Coarse Location. However, you do not use App Tracking Transparency to request the user's permission before tracking their activity.
+>
+> Starting with iOS 14.5, apps on the App Store need to receive the user’s permission through the AppTrackingTransparency framework before collecting data used to track them. This requirement protects the privacy of App Store users.
+>
+> **Next Steps**
+>
+> Here are two ways to resolve this issue:
+>
+> • If you do not currently track, or decide to stop tracking, update your app privacy information in App Store Connect. You must have the Account Holder or Admin role to update app privacy information.
+>
+> • If you track users, you must implement App Tracking Transparency and request permission before collecting data used to track. When you resubmit, indicate in the Review Notes where the permission request is located.
 
-***
+</details>
 
-- 存在功能的开关被发现，需要移除开关，或者修改代码变得更加隐秘，建议先移除开关，再慢慢加上
+<a id="case-167"></a>
 
-Specifically, this app still includes a network call which causes it to behave differently during review.  It would be appropriate to remove any review check related content found in the network traffic to ensure that all features and functions in the app are visible and fully accessible during review.
+### Background location
 
-翻译:
-具体来说，这个应用仍然包括一个网络请求调用来导致它在审核过程中表现不同。你最好删除这个网络请求调用和相关内容来保证APP的功能全都可见，并且可以完全访问。
+Enable background modes only for features that use them. This reviewer requested an explanation of continuous GPS use and a battery warning in each localized description.
 
-***
+<details>
+<summary>Read the archived message</summary>
 
-- 需要用户开启相册、相机、定位等权限时，要在访问弹框里明确说明用途
+> **Guideline 2.16 Details**
+>
+> Multitasking Apps may only use background services for their intended purposes: VoIP, audio playback, location, task completion, local notifications, etc.
+>
+> Your app uses the Location Background mode but does not include the required "battery use" disclaimer in your Application Description.
+>
+> **Next Steps**
+>
+> Please add the following disclaimer to your Application Description:
+>
+> "Continued use of GPS running in the background can dramatically decrease battery life."
+>
+> Since your iTunes Connect Application State is Metadata Rejected, we do NOT require a new binary. To revise the metadata, visit iTunes Connect to select your app and revise the desired metadata values. Once you’ve completed all changes, click the “Submit for Review” button at the top of the App Information page.
+>
+> NOTE: Please be sure to make any metadata changes to all App Localizations by selecting each specific localization and making appropriate changes.)
 
-Guideline 5.1.1 - Legal - Privacy - Data Collection and Storage
+</details>
 
-We noticed that your app requests the user's consent to access their camera but does not clarify the use of this feature in permission modal alert. It would be appropriate to elaborate on why your app is scanning QR code and taking pictures.)
+<a id="case-291"></a>
 
-翻译: 
+### Camera purpose strings
 
-指南5.1.1 - 法律 - 隐私 - 数据收集和存储
+Name the action the camera supports. For example, “Scan the QR code on your device to pair it with this phone.”
 
-我们注意到您的应用程序请求用户同意访问他们的相机，但没有在权限模式警报中阐明此功能的使用。详细说明您的应用扫描二维码和拍照的原因是合适的。
+<details>
+<summary>Read the archived message</summary>
 
-***
+> **Guideline 5.1.1 - Legal - Privacy - Data Collection and Storage**
+>
+> We noticed that your app requests the user's consent to access their camera but does not clarify the use of this feature in permission modal alert. It would be appropriate to elaborate on why your app is scanning QR code and taking pictures.)
 
-- App名字、关键词不能涵盖其他著名应用的信息
+</details>
 
-Guideline 2.3.7 - Performance
+<a id="case-612"></a>
 
-your app name to be displayed on the App Store includes keywords or descriptore, whitch are not appropriate for use in an app name. Specifically, the following words in your app name are considered keywords or descriptors: xxxxxxxx
+### Photo library access
 
+Explain what happens to the selected image. “Choose a photo for your profile” tells users more than “Allow photo access.”
 
-翻译:
+<details>
+<summary>Read the archived message</summary>
 
-指南2.3.7 - 表现
+> **Guideline 5.1.1 - Legal - Privacy - Data Collection and Storage**
+>
+> We noticed that your app requests the user’s consent to access their photos but does not clarify the use of the photos in the applicable purpose string.
 
-您要在 App Store 上显示的应用程序名称包含不适合在应用程序名称中使用的关键字或描述符。具体来说，您应用名称中的以下词被视为关键字或描述符: xxxxxxxx
+</details>
 
-***
+<a id="case-752"></a>
 
-- 信息缺失，导致审核人员有疑问的地方也会被拒，一般是用法的说明，我一般是画流程图跟录视频传到youtube回复他们。
+### Device fingerprinting
 
-Guideline 2.1 - Information Needed
+The author suspected an analytics SDK collecting CAID. The messages identified fingerprinting but did not confirm the vendor. Audit SDK behavior for combinations of device and usage data that create a unique identifier.
 
-We have started the review of your app, but we are not able to continue because we need additional information about your app.
+<details>
+<summary>Read the archived message</summary>
 
-翻译: 
+> We found in our review that your app collects user and device information to create a unique identifier for the user's device. Apps that fingerprint the user's device in this way are in violation of the Apple Developer Program License Agreement and are not appropriate for the App Store. Specifically, your app uses algorithmically converted device and usage data to create a unique identifier in order to track the user. The device information collected by your app may include some of the following: sysctl, serviceSubscriberCellularProviders, NSFileSystemSize, isoCountryCode, and NSProcessInfo.
+>
+> We continue to find that your app collects user and device information to create a unique identifier for the user's device. Your app may be using some of the following API to create a unique identifier for the user's device: XX_FINGERPRINTING_METHODS_XX
 
-指南2.1 - 所需信息
+</details>
 
-我们已开始审核您的应用，但无法继续，因为我们需要有关您应用的更多信息。（苹果会列出需要提供什么信息）
+---
 
-***
+<a id="design"></a>
 
-- 需要补充信息，这里主要要注意解释应用在什么场景使用，支付相关的怎么使用，如果涉及虚拟物品的购买则只能使用苹果内购支付
+## Design and metadata
 
-Guideline 2.1 - Information Needed
+[简体中文](README.zh-CN.md#design) · [Back to contents](#guide-index)
 
-We’re looking forward to completing the review of your app, but we need more information to continue.
+<a id="case-191"></a>
 
-Next Steps
+### A collection of links
 
-Please provide detailed answers to the following questions in your reply to this message in App Store Connect:
+Review found little functionality beyond web content. Identify a task users can complete in the app, such as scanning a code or importing a photo, where it serves a real need.
 
-1. What is the concept of the app?
+<details>
+<summary>Read the archived message</summary>
 
-2. What are the main features of the app?
+> **Guideline 4.2.2 - Design - Minimum Functionality**
+>
+> We noticed that your app only includes links, images, or content aggregated from the Internet with limited or no native iOS functionality. Although this content may be curated from the web specifically for your users, since it does not sufficiently differ from a mobile web browsing experience, it is not appropriate for the App Store.
 
-3. Who are the users that will use the paid content and features in the app?
+</details>
 
-4. Where can users purchase the content and features that can be accessed in the app?
+<a id="case-258"></a>
 
+### Web wrappers and limited utility
 
-6. What paid content, subscriptions, or features are unlocked within your app that do not use in-app purchase?
+The examples include a web wrapper and a resubmission with too little useful content. Test whether someone can complete a meaningful task from start to finish.
 
-翻译:
+<details>
+<summary>Read the archived message</summary>
 
-指南2.1-所需信息
+> **Guideline 4.2.2 - Design - Minimum Functionality**
+>
+> We noticed that your app only includes links, images, or content aggregated from the Internet with limited or no native iOS functionality. Although this content may be curated from the web specifically for your users, since it does not sufficiently differ from a mobile web browsing experience, it is not appropriate for the App Store.
+>
+> **Guideline 4.2 - Design - Minimum Functionality**
+>
+> Thank you for your resubmission and making the changes. We found that the usefulness of your app is limited by the miniaml amount of content or features it includes. Specifically, your app only provides a code contest without other account-based or iOS user interactive features.)
 
-我们期待着完成对您的应用程序的审查，但我们需要更多信息才能继续。
+</details>
 
-接下来的步骤
+<a id="case-88"></a>
 
-请在App Store Connect中对此消息的回复中提供以下问题的详细答案：
+### 5.8-inch screenshots
 
-1.应用程序的概念是什么？
+The submitted images did not show the app as it appeared on iPhone X. Check the screen shape and safe areas against the target device.
 
-2.该应用程序的主要功能是什么？
+<details>
+<summary>Read the archived message</summary>
 
-3.哪些用户将使用应用程序中的付费内容和功能？
+> **Guideline 2.3.3 - Performance - Accurate Metadata**
+>
+> Upon further review, your screenshot(s) for iPhone 5.8'' does not reflect the app in use on iPhoneX.
 
-4.用户在哪里可以购买应用程序中可以访问的内容和功能？
+</details>
 
-5.用户可以在应用程序中访问哪些特定类型的先前购买的内容和功能？
+<a id="case-379"></a>
 
-6.哪些付费内容、订阅或功能在您的应用程序中解锁，而不使用应用内购买？
+### Screenshots in use
 
-***
+Show the submitted build performing the advertised tasks. Compare the listing with what a new user can actually access.
 
-- APP介绍页展示的功能要跟实际应用提供的功能一致
+<details>
+<summary>Read the archived message</summary>
 
-Guideline 2.3.3 – Performance – Accurate Metadata 
+> **Guideline 2.3.3 – Performance – Accurate Metadata**
+>
+> We noticed that your screenshots do not sufficiently reflect your app in use. Please see attached screenshots for details.
 
-We noticed that your screenshots do not sufficiently reflect your app in use.Please see attached screenshots for details.
+</details>
 
-翻译: 
+<a id="case-586"></a>
 
-指南2.3.3 – 表现 – 准确的元数据
+### 6.5-inch device frames
 
-我们注意到您的屏幕截图不足以反映您正在使用的应用程序。有关详细信息，请参阅随附的屏幕截图。
+A 6.5-inch screenshot used the wrong device frame. The dimensions in this exchange refer to the iPhone XS Max generation.
 
-***
+<details>
+<summary>Read the archived message</summary>
 
-- APP不可以必须使用邀请码才能注册，苹果要求App Store供应的APP是面向大众的。
+> **Guideline 2.3.7 - Performance - Accurate Metadata**
+>
+> We noticed that your screenshots do not sufficiently reflect your app in use.
+>
+> Specifically, your 6.5-inch iPhone screenshots do not display the app in the correct device frame.
+>
+> **Next Steps**
+>
+> To resolve this issue, please revise your screenshots to ensure that they accurately reflect the app in use on the supported devices. For iPhone, you need a set of 5.5-inch display screenshots and for iPad, you need a set for 12.9-inch display. This set will be scaled appropriately down to other device sizes when viewed on the App Store in each territory.
+>
+> Note that 6.5-inch display assets for iPhone XS Max are optional, and can scale down to iPhone XR, iPhone XS, and iPhone X. Screenshots that include features like rounded corners or sensor housing should only be used for the 6.5-inch or 5.8-inch display.
 
-Guideline 2.3 - Performance
+</details>
 
-Your app arbitrarily restrict users byrequiring invitation code to register, which is not allowed on the App Store.We’ve attached screenshot(s) for your reference.
-Next Steps
-Please revise your app to remove anyfunctionality that limits who can use the app.
+<a id="case-305"></a>
 
-翻译: 
+### Search terms
 
-指南2.3 - 表现
+Remove unrelated brand names and search terms from the app name and keywords. The author specifically flagged references to popular apps.
 
-您的应用程序通过要求邀请码注册来任意限制用户，这在应用程序商店是不允许的。我们附上截图供您参考。
+<details>
+<summary>Read the archived message</summary>
 
-下一步
+> **Guideline 2.3.7 - Performance**
+>
+> your app name to be displayed on the App Store includes keywords or descriptore, whitch are not appropriate for use in an app name. Specifically, the following words in your app name are considered keywords or descriptors: xxxxxxxx
 
-请修改您的应用程序以删除任何限制谁可以使用该应用程序的功能。
+</details>
 
-***
+<a id="case-457"></a>
 
-- 可以使用户对App进行评论，但不允许诱导用户，比如语言、奖励诱导用户给好评。
+### Subtitles
 
-错误：
+The team had appended a tagline to the name with a dash. Use the dedicated subtitle field and keep both fields descriptive.
 
-1、亲，请给我们个五星好评呗～
+<details>
+<summary>Read the archived message</summary>
 
-2、写评论领钻石奖励
+> **Guideline 2.3.7 - Performance - Accurate Metadata**
+>
+> Your app name or subtitle to be displayed on the App Store includes keywords or descriptors, which are not appropriate for use in these metadata items. Specifically, the following words in your app name or subtitle are considered keywords or descriptors.
 
-正确：
+</details>
 
-1、亲，请给我们个评价呗～
+<a id="case-537"></a>
 
-2、程序GG很幸苦，如果喜欢我们的话就去留个评价吧～
+### Incomplete localization
 
-***
+Review flagged a mismatch between the intended markets and languages available in the app and listing. Check both, including screenshots.
 
-- 代码如果出现itms-services可能会触发2.5.2拒绝条款，因为审核人员怀疑你引导用户下载企业包
+<details>
+<summary>Read the archived message</summary>
 
-Guideline 2.5.2 - Performance - Software Requirements
+> **Guideline 4.0 - Design:**
+>
+> We noticed an issue in your app that contributes to a lower quality user experience than Apple users expect:
+>
+> • Your app and it's metadata has not been fully localized for its intended markets.
 
-During review, your app installed or launched executable code, which is not permitted on the App Store. Specifically, your app uses the itms-services URL scheme to install an app.
+</details>
 
-翻译: 
+<a id="case-555"></a>
 
-指南2.5.2 - 表现 - 软件要求
+### A disputed icon
 
-在审核期间，您的应用安装或启动了可执行代码，这是 App Store 不允许的。具体来说，您的应用程序使用 itms-services URL scheme来安装应用程序。(P.S: itms-services url scheme是安装企业包的技术)
+Review reported a duplicate icon. The designer sent a screenshot showing the original file’s creation date. Review resumed the next day and the app was released.
 
-***
+<details>
+<summary>Read the correspondence</summary>
 
-- 邀请好友的功能不能涉及数字内容的奖励，这是苹果不接受的商业模式，因为这样的功能可以绕过苹果的内购的规定，而且容易用来刷榜。常见在邀请好友的运营功能上被拒。
+> **Guideline 4.3 - Design :**
+>
+> We noticed that your app icon is identical to the icons of other apps already submitted to the App Store.
+>
+> Apps that use the same icon make it difficult for users to find apps and are considered a form of spam.
+>
+> **Next Steps**
+>
+> To resolve this issue, please revise your app icon to ensure it is unique and does not duplicate the icon of another app.
+>
+> Please see attached screenshot for details.
+>
+> **Review team reply**
+>
+> Hello,
+>
+> Thank you for providing this information.
+>
+> We will continue the review, and will notify you if there are any further issues.
+>
+> Best regards,
+>
+> App Store Review
 
-Guideline 3.2.2 - Business - Other Business Model Issues - Unacceptable
+</details>
 
-We noticed that your app incentivizes referrals in order to sign up new users. While rewarding the invitation sender with points or other digital content is acceptable, the person receiving the invitation should not receive any rewards for downloading or registering an account to use your app.)
+---
 
-翻译: 
+<a id="conduct"></a>
 
-指南3.2.2 - 业务 - 其他业务模式问题 - 不可接受
+## Trust and distribution
 
-我们注意到您的应用会鼓励推荐以注册新用户。虽然用积分或其他数字内容奖励邀请发送者是可以接受的，但收到邀请的人不应因下载或注册帐户以使用您的应用程序而获得任何奖励。
+[简体中文](README.zh-CN.md#conduct) · [Back to contents](#guide-index)
 
-***
+<a id="case-80"></a>
 
-- App名字那里不能增加使用副标题，如"-这个是副标题"，以前很多App这么使用，现在苹果增加了subtitle选项后就不给这么使用了。
+### Artwork and trademarks
 
-Guideline 2.3.7 - Performance - Accurate Metadata
+Check rights to emoji artwork, logos and film stills. The notes link to a [Chinese article on emoji artwork](https://www.feng.com/iPhone/news/2018-02-05/_696078.shtml) and [Apple’s trademark guidelines](https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html).
 
-Your app name or subtitle to be displayed on the App Store includes keywords or descriptors, which are not appropriate for use in these metadata items. Specifically, the following words in your app name or subtitle are considered keywords or descriptors.
+<a id="case-511"></a>
 
-翻译: 
+### Font licensing
 
-指南2.3.7 – 表现 – 准确的元数据
+The author cited a [dispute involving Microsoft YaHei](https://baijiahao.baidu.com/s?id=1580761271561083959&wfr=spider&for=pc). Keep records of the rights to embed and distribute fonts.
 
-您要在 App Store 上显示的应用程序名称或副标题包含不适合在这些元数据项中使用的关键字或描述符。具体来说，您应用名称或副标题中的以下词被视为关键字或描述符
+<a id="case-647"></a>
 
-***
+### File sharing
 
-- 内购里，虚拟货币等消耗型项目需要使用App自己的用户系统id，非消耗型的项目就必须使用苹果的账户体系，使用uuid作为唯一识别码。
+A reviewer flagged a category associated with unauthorized sharing. Explain the source of the files and how distribution rights are handled.
 
-Guideline 5.1.1 - Legal - Privacy - Data Collection and Storage
+<details>
+<summary>Read the archived message</summary>
 
-We noticed that your app requires users to register with personal information to purchase non account-based in-app purchase products, whitch does not comply with the App Store Review Guidelines.
+> **Guideline 5.2.3 - Legal - Intellectual Property**
+>
+> Your app falls into a category of apps that is often used for illegal file sharing.
 
-翻译:
+</details>
 
-指南5.1.1 - 法律 - 隐私 - 数据收集和存储
+<a id="case-282"></a>
 
-我们注意到，您的应用需要用户注册个人信息才能购买非账号内购商品，不符合《应用商店审核指南》。
+### Review-specific behavior
 
-***
+A network call changed the experience during review. Remove review-specific logic and make every submitted feature accessible to reviewers.
 
-- 存在内购功能，但内购功能不能直接使用"元"、“人民币”等真实货币的描述
+<details>
+<summary>Read the archived message</summary>
 
-Guideline 1.1.6 - Safety - Objectionable Content
+> Specifically, this app still includes a network call which causes it to behave differently during review.  It would be appropriate to remove any review check related content found in the network traffic to ensure that all features and functions in the app are visible and fully accessible during review.
 
-We noticed that your app's in-app purchase products are labeled as 元, which could confuse and mislead users into believing they are purchasing a real currency.
-Next Steps:
-to avoid potential user confusion, please revise your app so that your in-app purchase product names or labels are distinct from any real-world currencies.
+</details>
 
-翻译: 
+<a id="case-515"></a>
 
-指南1.1.6 — 安全 — 不可接受的内容
+### Hidden purchases
 
-我们注意到您的应用程序的应用内购买产品被标记为元，这可能会混淆和误导用户，让他们相信他们购买的是真实货币。
-下一步：
-为避免潜在的用户混淆，请修改您的应用，使您的应用内购买产品名称或标签与任何现实世界的货币不同。
+A policy notice cited both hidden functionality and an alternative payment route. Resolve both issues and disclose the full purchase flow.
 
-***
+<details>
+<summary>Read the archived message</summary>
 
-- 存在内购功能时，App提供的资料入网页、官网、等不能出现其他充值入口、内购政策、安卓等字眼。
+> Performance - 2.3.1 & Business - 3.1.1
+>
+> Your app contains hidden features that enable users to purchase content by means other than in-app purchase API.
 
-***
+</details>
 
-- 企业包的打包脚本不能放到项目工程里，苹果识别到企业包的打包脚本会怀疑App是否对外分发
+<a id="case-413"></a>
 
-***
+### Rating prompts
 
-- App设计中展现的素材不应该有版权风险，典型的例子是使用微软雅黑字体，导致被字体公司告，会使App面临下架封号处理。https://baijiahao.baidu.com/s?id=1580761271561083959&wfr=spider&for=pc
+The author contrasted requests for five stars or diamonds in exchange for a review with a neutral request for feedback. Avoid steering the score or offering rewards.
 
-***
+<a id="case-443"></a>
 
-- 1.3.4 违反政策通知：隐藏功能，移除隐藏的功能，过审了再慢慢加回
+### Referral incentives
 
-2. 3.1 - Hidden or undocumented features
+The reviewer distinguished the sender from the recipient. In this example, the recipient was offered digital rewards for downloading or registering.
 
-3. 1.1 - In-App Purchase
+<details>
+<summary>Read the archived message</summary>
 
-Performance - 2.3.1 & Business - 3.1.1
+> **Guideline 3.2.2 - Business - Other Business Model Issues - Unacceptable**
+>
+> We noticed that your app incentivizes referrals in order to sign up new users. While rewarding the invitation sender with points or other digital content is acceptable, the person receiving the invitation should not receive any rewards for downloading or registering an account to use your app.
 
-Your app contains hidden features that enable users to purchase content by means other than in-app purchase API.
+</details>
 
-翻译:
+<a id="case-726"></a>
 
-2.3.1 - 隐藏或未记录的特征
+### Third-party mini programs
 
-3.1.1 - 应用内购买
+Review objected to promoting mini programs from another app. Check whether users can complete the core task without installing a separate client.
 
-表现-2.3.1 & 业务-3.1.1
+<details>
+<summary>Read the archived message</summary>
 
-您的应用包含隐藏功能，使用户能够通过应用内购买 API 以外的方式购买内容。
+> **Guideline 3.2.2 - Business - Other Business Model Issues - Unacceptable**
+>
+> We noticed that your app includes an interface that displays or promotes mini programs for third-party apps, which is not appropriate for the App Store.
+>
+> **Next Steps**
+>
+> To resolve this issue, please remove any features in your app that promote programs for third-party apps.
 
-***
+</details>
 
-- 设计相关
+<a id="case-748"></a>
 
-Guideline 4.0 - Design:
+### TestFlight growth
 
-We noticed an issue in your app that contributes to a lower quality user experience than Apple users expect:
+The author observed an account investigation after rapid growth in a public beta. The notes establish no threshold or causal link.
 
-\- Your app and it's metadata has not been fully localized for its intended markets.
+---
 
-翻译:
+<a id="kids"></a>
 
-指南4.0 - 设计:
+## Children
 
-我们注意到您的应用程序中存在导致用户体验质量低于 Apple 用户预期的问题：
+[简体中文](README.zh-CN.md#kids) · [Back to contents](#guide-index)
 
-\- 您的应用及其元数据尚未针对其目标市场进行完全语言本地化。（就是没有提供上架市场的语言版本）
+<a id="case-130"></a>
 
+### Children’s personal data
 
+The notes raise the issue of explicit parental consent for collecting personal information from children under 13.
 
-Guideline 4.3 - Design :
+<a id="case-800"></a>
 
-We noticed that your app icon is identical to the icons of other apps already submitted to the App Store.
-Apps that use the same icon make it difficult for users to find apps and are considered a form of spam.
+### Analytics and advertising
 
-Next Steps
+Review identified analytics, ads and potential sharing of personal or device data in a Kids Category app. Inspect third-party SDKs and describe the intended audience accurately.
 
-To resolve this issue, please revise your app icon to ensure it is unique and does not duplicate the icon of another app.
-Please see attached screenshot for details.
+<details>
+<summary>Read the archived message</summary>
 
-翻译:
+> **Guideline 1.3 - Safety - Kids Category**
+>
+> We noticed that your Kids Category app includes analytics, advertising and collects, transmits, or has the ability to share personal information or device information with third parties.
 
-我们注意到您的应用程序图标与已提交到 App Store 的其他应用程序的图标相同。
-使用相同图标的应用程序使用户难以找到应用程序，并被视为一种垃圾邮件。
+</details>
 
-下一步
+---
 
-要解决此问题，请修改您的应用程序图标以确保它是唯一的并且不会与其他应用程序的图标重复。
+<a id="live"></a>
 
-指责APP Icon存在抄袭，让换一个新的Icon。但是APP Icon是自己设计的，应该是被别的APP抄袭，所以回复Icon是自己设计的，并提供Icon文件的生成日期截图。第二天苹果回复
+## Live streaming
 
-Hello,
-Thank you for providing this information. 
-We will continue the review, and will notify you if there are any further issues.
-Best regards,
-App Store Review
+[简体中文](README.zh-CN.md#live) · [Back to contents](#guide-index)
 
-结果：APP审核通过，并发布上线
+<a id="case-816"></a>
 
-***
+### Filing records
 
-- 准确元数据
+For a live video service in China, review requested a public security filing record and a scanned Internet Cultural Business License. The author speculated about a three-day filing deadline. The message itself only requested evidence.
 
-Guideline 2.3.7 - Performance - Accurate Metadata
+<details>
+<summary>Read the archived message</summary>
 
-We noticed that your screenshots do not sufficiently reflect your app in use.
-Specifically, your 6.5-inch iPhone screenshots do not display the app in the correct device frame.
+> **Guideline 5. 2.1 Legal: Intellectual Property - General**
+>
+> 5.2.1 - Legal - Intellectual Property
+>
+> Your app facilitates, enables, or encourages live video chat or performance (网络直播/表演/秀场), but you haven’t provided the appropriate documentation for the services in your app.
+>
+> **Next Steps**
+>
+> To resolve this issue, please complete the following:
+>
+> — Provide a copy of your filing record with the China Public Security Bureau (公安机关互联网备案信息).
+>
+> Resources
+>
+> To provide documentation:
+>
+> • Log in to App Store Connect
+>
+> • Click on "My Apps"
+>
+> • Select your app
+>
+> • Click on the app version on the left side of the screen
+>
+> • Scroll down to "App Review Information"
+>
+> • Attach the scanned copy of your Internet Cultural Business License (网络文化经营许可证) in the "Attachment" section
+>
+> • Click "Save"
+>
+> Once this information is available, please reply to this message in Resolution Center, and we can continue with our review.
 
-Next Steps
+</details>
 
-To resolve this issue, please revise your screenshots to ensure that they accurately reflect the app in use on the supported devices. For iPhone, you need a set of 5.5-inch display screenshots and for iPad, you need a set for 12.9-inch display. This set will be scaled appropriately down to other device sizes when viewed on the App Store in each territory.
-Note that 6.5-inch display assets for iPhone XS Max are optional, and can scale down to iPhone XR, iPhone XS, and iPhone X. Screenshots that include features like rounded corners or sensor housing should only be used for the 6.5-inch or 5.8-inch display.
+<a id="case-846"></a>
 
-翻译:
+### Age rating
 
-指南2.3.7 - 表现 - 准确的元数据
+The author recorded a 17+ rating for live streaming apps at the time.
 
-我们注意到您的屏幕截图不足以反映您正在使用的应用程序。
-具体来说，您的 6.5 英寸 iPhone 屏幕截图未在正确的设备框架中显示该应用程序。
+---
 
-下一步
+<a id="social"></a>
 
-要解决此问题，请修改您的屏幕截图以确保它们准确反映在支持的设备上使用的应用程序。对于 iPhone，您需要一套 5.5 英寸显示屏的屏幕截图，对于 iPad，您需要一套用于 12.9 英寸显示屏的屏幕截图。在每个地区的 App Store 上查看时，此集合将适当缩小以适应其他设备尺寸。
-请注意，iPhone XS Max 的 6.5 英寸显示屏资产是可选的，可以缩小到 iPhone XR、iPhone XS 和 iPhone X。包含圆角或传感器外壳等功能的屏幕截图只能用于 6.5 英寸或 5.8 英寸英寸显示屏。
+## Social apps
 
-***
+[简体中文](README.zh-CN.md#social) · [Back to contents](#guide-index)
 
-Guideline 5.1.1 - Legal - Privacy - Data Collection and Storage
+<a id="case-852"></a>
 
-We noticed that your app requests the user’s consent to access their photos but does not clarify the use of the photos in the applicable purpose string.
+### Blocking and reporting
 
-翻译:
+The author highlighted blocking and reporting for photo sharing, social networking and dating apps.
 
-指南5.1.1 - 法律 - 隐私 - 数据收集和存储
+<a id="case-856"></a>
 
-我们注意到您的应用程序请求用户同意访问他们的照片，但没有在适用的目的字符串中阐明照片的用途。
+### Two demo accounts
 
+Provide two active accounts to demonstrate interactions between users. Include any sample QR codes, hardware or other resources needed to reproduce them.
 
-APP需要使用权限时，需要说明权限的使用场景，而不只是简单说要这个权限，说清楚权限使用什么功能。
+<details>
+<summary>Read the archived message</summary>
 
-***
+> **Guideline 2.1 - Information Need**
+>
+> Provide an active demo account and login information, plus any other hardware or resources that might be needed to review your app (e.g. a sample QR code)
 
-- UI兼容
+</details>
 
-Guideline 2.3 - Performance - Accurate Metadata
+---
 
-We were unable to install the app on iPad￼￼. The UIRequiredDeviceCapabilities key in the Info.plist is set in such a way that the app will not install on an iPad￼￼ .
+<a id="blockchain"></a>
 
-翻译:
+## Blockchain
 
-指南2.3 - 表现 - 准确的元数据
+[简体中文](README.zh-CN.md#blockchain) · [Back to contents](#guide-index)
 
-我们无法在 iPad 上安装应用程序￼￼。 Info.plist 中的 UIRequiredDeviceCapabilities 键设置为应用程序不会安装在 iPad 上￼￼。
+<a id="case-874"></a>
 
-这个问题有一些人遇到，但是我们实际测试时，在iPad真机是可以安装的，info.plist配置也没问题，后面我们拍了用testflight在iPad上安装的的视频并在解决方案中心回复，晚上时通过审核，怀疑是苹果自己的平台在安装时出现问题。回复模版：
-Dear app review team:
-Thank you for your patient work. 
-We had tested our app on iPad and we had successfully installed the app on iPad. We recorded a video to show the installation process. The video url is xxxxx(youtube url).  Could you tell us the specific iPad model and system version which were unable to install our app. We will modify the app immediately. Thank you very much.
-Best wishes for you.
+### Account architecture
 
-***
+The author recorded a centralized account system for the China storefront. No review message or rationale accompanied this observation.
 
-- 无版权文件分享（侵权）
+---
 
-Guideline 5.2.3 - Legal - Intellectual Property
+<a id="finance"></a>
 
-Your app falls into a category of apps that is often used for illegal file sharing. 
+## Finance
 
-翻译:
+[简体中文](README.zh-CN.md#finance) · [Back to contents](#guide-index)
 
-指南5.2.3 — 法律 — 知识产权
+<a id="case-880"></a>
 
-您的应用属于经常用于非法文件共享的应用类别
+### Qualifications
 
-***
+The author prepared evidence of the provider’s qualifications for wealth management products.
 
-- APP内包含博彩、暴力内容的元素，年龄需要在17+
+<a id="case-884"></a>
 
-In an effort to open up additional opportunities for developers, we’ve worked with the government of the Republic of Korea on making more apps available on the App Store in the Republic of Korea. And to ensure that our global age rating system continues to help make the App Store safe for kids, apps that feature Frequent/Intense Simulated Gambling will be rated 17+ in all countries and regions starting August 20, 2019. 
+### Developer identity
 
-***
+The notes connect the product name with the registered developer identity. Explain the relationship if the names differ.
 
-- APP有第三方登录功能时，也必须接入苹果登录
+---
 
-4.8 Sign in with Apple: Apps that exclusively use a third-party or social login service (such as Facebook Login, Google Sign-In, Sign in with Twitter, Sign In with LinkedIn, Login with Amazon, or WeChat Login) to set up or authenticate the user’s primary account with the app must also offer Sign in with Apple as an equivalent option.
+<a id="vpn"></a>
 
-翻译:
+## VPN
 
-专门使用第三方或社交登录服务（例如 Facebook 登录、Google 登录、Twitter 登录、LinkedIn 登录、Amazon 登录或微信登录）来设置或验证用户主帐户的应用使用该应用程序还必须提供 Sign in with Apple 作为等效选项。
+[简体中文](README.zh-CN.md#vpn) · [Back to contents](#guide-index)
 
-***
+<a id="case-890"></a>
 
-- 接入苹果登录，苹果登录按钮样式需要符合官方设计规范，需要在登录页面显示，不可隐藏到别的页面或者隐藏起来，设计跟位置需要跟其他第三方登录权重一样。
+### Review reference
 
-Guideline 4.0 - Design 
+The original points to section 5.4 of the [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/#vpn-apps).
 
-Your app offers Sign in with Apple as a login option but does not use the 
-appropriate Sign in with Apple button design, placement, and/or user 
-interface elements. Specifically:
+<a id="case-894"></a>
 
-\- Sign in with Apple is not displayed in the app as an equivalent option 
-for logging in. Sign in with Apple buttons should have a similar design as 
-the buttons for other log in options, and the button should not be placed 
-on separate pages or otherwise hidden. 
+### Mainland China
 
-Next Steps
+The author flagged value-added telecommunications licensing for VPN providers and linked to a [Chinese account of VPN removals](https://zh.wikipedia.org/wiki/中国区App_Store下架VPN应用事件).
 
-Please revise the Sign in with Apple buttons in your app so that they are 
-compliant with the App Store Review Guidelines and the Sign in With 
-Apple Human Interface Guidelines. 
-Resources 
-For information on implementing Sign in with Apple in your app:
+---
 
-\- Review Displaying Sign in with Apple Buttons if your sign in process 
-happens in a browser.
+<a id="lottery"></a>
 
-\- Review the Sign in with Apple Human Interface Guidelines for an 
-overview of design and formatting recommendations for Sign in with 
-Apple.
+## Lotteries and contests
 
-Please see attached screenshot for details.
+[简体中文](README.zh-CN.md#lottery) · [Back to contents](#guide-index)
 
-***
+<a id="case-900"></a>
 
-- 这个一般是因为账户存在违规操作，如刷榜、或者购买的开发者出问题（可能是卖卡方用同一张信用卡开通太多账号，有些账号违规导致牵连）
+### Online lottery sales
 
-We are unable to continue this app's review because your Apple Developer Program account is currently under investigation for not following the App Store Review Guidelines' Developer Code of Conduct.
-Inaccurately describing an app or service
+The notes describe restrictions on online lottery sales in mainland China.
 
-\-Misleading app content
+<a id="case-904"></a>
 
-\-Engaging in inauthentic ratings and reviews manipulation
+### Update history
 
-\-Providing misleading customer support responses
+The author reported that several lottery apps could no longer ship updates in 2018.
 
-\-providing misleading responses in Resolution Center
+<a id="case-908"></a>
 
-\-Engaging in misleading purchasing or bait-and-switch schemes
+### Contest disclosures
 
-***
+A rejection cited a missing statement that Apple had no involvement and a 17+ rating issue. The notes also flag competitions involving Apple products as prizes.
 
-- 这个是因为产品的主要功能逻辑强依赖第三方软件，如微信小程序，这样的商业逻辑，苹果是不接受的。APP产品的主要功能逻辑需要不依赖第三方软件，不然会形成诱导用户下载第三方APP，这是苹果不允许的。
+<details>
+<summary>Read the archived message</summary>
 
-Guideline 3.2.2 - Business - Other Business Model Issues - Unacceptable
+> **Guideline 5.3.2 - Legal - Gaming, Gambling, and Lotteries**
+>
+> Your app includes a contest or sweepstakes, but it does not indicate the Apple is not involved in any way with the contest or sweepstakes. Also. it does not enforce an app age rating of 17+.
 
-We noticed that your app includes an interface that displays or promotes mini programs for third-party apps, which is not appropriate for the App Store.
+</details>
 
-Next Steps
+---
 
-To resolve this issue, please remove any features in your app that promote programs for third-party apps.
+<a id="store"></a>
 
-翻译:
+## Shopping
 
-指南3.2.2 - 业务 - 其他业务模式问题 - 不可接受
+[简体中文](README.zh-CN.md#store) · [Back to contents](#guide-index)
 
-我们注意到您的应用程序包含显示或推广第三方应用程序小程序的界面，该界面不适合应用商店。
+<a id="case-924"></a>
 
-下一步
+### Digital goods
 
-要解决此问题，请删除您应用中宣传第三方应用程序的所有功能。
+The author used IAP for virtual goods consumed inside the app.
 
-***
+<a id="case-928"></a>
 
-- Testflight 公测分发时，如果短时间用户增长过快，很容易账户被苹果调查，需控制好用户数量
+### Cross-app redemption
 
-***
+The notes flag virtual items purchased in one app and redeemed in another. Document where each item can be used.
 
-- 因为接入某些统计SDK，采集CAID导致审核被拒问题，可能是某些统计SDK因为某些原因被拉入黑名单，所以导致集成后被拒。
+<a id="case-932"></a>
 
-We found in our review that your app collects user and device information to create a unique identifier for the user's device. Apps that fingerprint the user's device in this way are in violation of the Apple Developer Program License Agreement and are not appropriate for the App Store.Specifically, your app uses algorithmically converted device and usage data to create a unique identifier in order to track the user. The device information collected by your app may include some of the following: sysctl, serviceSubscriberCellularProviders, NSFileSystemSize, isoCountryCode, and NSProcessInfo.
+### Physical goods
 
-我们在审核中发现，您的应用会收集用户和设备信息以创建用户设备的唯一标识符。以这种方式对用户设备进行指纹识别的应用违反了 Apple 开发者计划许可协议，不适用于 App Store。具体而言，您的应用使用经过算法转换的设备和使用数据来创建唯一标识符，以便跟踪用户.您的应用程序收集的设备信息可能包括以下部分内容：sysctl、serviceSubscriberCellularProviders、NSFileSystemSize、isoCountryCode 和 NSProcessInfo。
+The examples used cards, WeChat Pay or Alipay for physical products.
 
+---
 
-We continue to find that your app collects user and device information to create a unique identifier for the user's device. Your app may be using some of the following API to create a unique identifier for the user's device: XX_FINGERPRINTING_METHODS_XX
+<a id="payments"></a>
 
-***
+## Payments and IAP
 
-- 直接去掉强制登录,或者在登录页面加入跳过按钮,我选择是去掉强制登录功能
+[简体中文](README.zh-CN.md#payments) · [Back to contents](#guide-index)
 
-Guideline 5.1.1 - Legal - Privacy - Data Collection and Storage
+<a id="case-471"></a>
 
-We noticed that your app requires users to register with personal information to access non account-based features. Apps cannot require user registration prior to allowing access to app content and features that are not associated specifically to the user.
+### Accounts and purchases
 
-Next Steps
+The author tracked consumable balances by app user ID and distinguished them from non-consumable purchases tied to an Apple account. The actual rejection concerned forced personal registration for a purchase that needed no app account.
 
-User registration that requires the sharing of personal information must be optional or tied to account-specific functionality. Additionally, the requested information must be relevant to the features.Please see attached screenshot for details.
+<details>
+<summary>Read the archived message</summary>
 
-翻译:
+> **Guideline 5.1.1 - Legal - Privacy - Data Collection and Storage**
+>
+> We noticed that your app requires users to register with personal information to purchase non account-based in-app purchase products, whitch does not comply with the App Store Review Guidelines.
 
-我们注意到您的应用要求用户注册个人信息才能访问非基于帐户的功能。在允许访问与用户无关的应用内容和功能之前，应用不能要求用户注册。
+</details>
 
-下一步
+<a id="case-485"></a>
 
-需要共享个人信息的用户注册必须是可选的或绑定到特定于帐户的功能。此外，所请求的信息必须与功能相关。有关详细信息，请参阅随附的屏幕截图。
+### Virtual currency names
 
-***
+The label “yuan” made virtual credits sound like real money. Give the credits a distinct name and separate the quantity from the price.
 
-- APP存在内购功能时，建议不要出现太大金额的充值，如果出现大金额充值，苹果会询问在哪些场景使用
+<details>
+<summary>Read the archived message</summary>
 
-Guideline 3.0 - Business 
+> **Guideline 1.1.6 - Safety - Objectionable Content**
+>
+> We noticed that your app's in-app purchase products are labeled as 元, which could confuse and mislead users into believing they are purchasing a real currency.
+>
+> **Next Steps:**
+>
+> to avoid potential user confusion, please revise your app so that your in-app purchase product names or labels are distinct from any real-world currencies.
 
-We began our review, but we are unable to continue because we need additional information about your app.
-Specifically, can you confirm that xxx USD is the intended price of your in-app purchase product, xxx⾦币? Additionally, please explain what factors led you to choose this pricing. Once we receive your confirmation, we will continue our review. If there's additional information you'd like to provide, please include it in your response to this message in Resolution Center.
+</details>
 
-翻译:
+<a id="case-503"></a>
 
-指南3.0 - 商业模式
+### Linked websites
 
-我们开始了审查，但我们无法继续，因为我们需要有关您的应用程序的其他信息。具体来说，您能否确认 xxx 美元是您的应用内购买产品，xxx⾦币？另外，请说明是什么因素导致您选择此定价。收到您的确认后，我们将继续审核。如果您还想提供其他信息，请将其包含在您在调解中心对此消息的回复。
+The author checked support and marketing pages for external top-ups, purchase instructions and references to other platforms. Check the rules for the relevant storefront before deciding how to present links.
 
-***
+<a id="case-783"></a>
 
-### 少儿类
+### High-priced items
 
-- 少儿类APP苹果控制得很严格，如果检测到代码使用一些数据收集SDK，或者去获取用户一些敏感数据，都很容易触发这个。要么移除获取数据的SDK，要么提升年龄等级
+A reviewer asked whether a large USD price was intentional. Be ready to explain the quantity, use case and pricing rationale.
 
-Guideline 1.3 - Safety - Kids Category
+<details>
+<summary>Read the archived message</summary>
 
-We noticed that your Kids Category app includes analytics, advertising and collects, transmits, or has the ability to share personal information or device information with third parties. 
+> **Guideline 3.0 - Business**
+>
+> We began our review, but we are unable to continue because we need additional information about your app.
+>
+> Specifically, can you confirm that xxx USD is the intended price of your in-app purchase product, xxx⾦币? Additionally, please explain what factors led you to choose this pricing. Once we receive your confirmation, we will continue our review. If there's additional information you'd like to provide, please include it in your response to this message in Resolution Center.
 
-翻译:
+</details>
 
-指南1.3 - 安全 - 儿童类别
+<a id="case-938"></a>
 
-我们注意到您的儿童类别应用程序包含分析、广告并收集、传输或能够与第三方共享个人信息或设备信息。
+### Subscription terms
 
-***
+The reviewer could not find a working Terms of Use link. The reply distinguished between linking the standard EULA in the description and supplying a custom agreement through App Store Connect.
 
-### 直播类
+<details>
+<summary>Read the archived message</summary>
 
-- 被拒原因应该是 申请人在领取营业执照后3天内，必须将《网络文化经营许可证》和营业执照的复印件分别报受理申请的县（市、区）级文化行政部门、公安部门备案
+> **Guideline 3.1.2 - Business - Payments - Subscriptions**
+>
+> We noticed that your app did not meet all the terms and conditions for auto-renewing subscriptions, as specified in Schedule 2, section 3.8(b) of the Paid Applications agreement.
+>
+> We were unable to find the following required item(s) in your app's metadata:
+>
+> – A functional link to the Terms of Use (EULA)
+>
+> **Next Steps**
+>
+> To resolve this issue, please add this missing information. If the above information is present, please reply to this message in App Store Connect to provide details on where to locate it.
+>
+> If you are using the standard Apple Terms of Use (EULA), you will need to include a link to the Terms of Use in your App Description. If you are using a custom EULA, add it in App Store Connect.
 
-Guideline 5. 2.1 Legal: Intellectual Property - General
-5.2.1 - Legal - Intellectual Property
+</details>
 
-Your app facilitates, enables, or encourages live video chat or performance (网络直播/表演/秀场), but you haven’t provided the appropriate documentation for the services in your app.
-Next Steps
-To resolve this issue, please complete the following:
-— Provide a copy of your filing record with the China Public Security Bureau (公安机关互联网备案信息). 
-Resources
-To provide documentation:
+<a id="case-970"></a>
 
-\- Log in to App Store Connect
+### Unlock codes
 
-\- Click on "My Apps"
+This app unlocked paid functionality with invitation codes. The reviewer also listed license keys, transfer codes, AR markers and QR codes as examples of alternate unlock mechanisms.
 
-\- Select your app
+<details>
+<summary>Read the archived message</summary>
 
-\- Click on the app version on the left side of the screen
+> **Guideline 3.1.1 - Business - Payments - In-App Purchase**
+>
+> Your app unlocks or enables additional functionality with mechanisms such as promo codes, data transfer codes, license keys, augmented reality markers, or QR codes, which is not appropriate for the App Store.
+>
+> Invitation code
+>
+> **Next Steps**
+>
+> To resolve this issue, please remove this feature from your app.
 
-\- Scroll down to "App Review Information"
+</details>
 
-\- Attach the scanned copy of your Internet Cultural Business License (网络文化经营许可证) in the "Attachment" section
+<a id="case-996"></a>
 
-\- Click "Save"
+### Creator tips
 
-Once this information is available, please reply to this message in Resolution Center, and we can continue with our review.
+The author described red envelopes and virtual gifts. The reviewer focused on whether a payment was tied to digital content or services and requested IAP for those transactions.
 
-***
+<details>
+<summary>Read the archived message</summary>
 
-- 直播类APP年龄分级需要17+
+> **Guideline 3.1.1 - Business - Payments - In-App Purchase**
+>
+> We noticed that your app allows users to "tip" the digital content creators in your app with a mechanism other than the in-app purchase API, which is not appropriate for the App Store.
+>
+> **Next Steps**
+>
+> To resolve this issue, please revise your app to use the in-app purchase API to pay for these sorts of transactions. Please note that while guideline 3.2.1(vii) of the App Store Review Guidelines allows individual users to give a monetary gift to another individual user without using in-app purchase, that gift must not be connected to or associated at any point in time with receiving digital content or services.
+>
+> While the payment system that you have included may conduct the transaction outside of the app, if the purchasable content, functionality, or services are intended to be consumed within the app, they must be purchased through in-app purchase - unless it is of the type referenced in guideline 3.1.3 of the App Store Review Guidelines.
 
-***
+</details>
 
-### 社交类应用
+---
 
-- 图片社交、SNS、交友需要有拉黑举报功能
+<a id="login"></a>
 
-***
+## Sign-in options
 
-- 需要提供2个正常的审核账号
+[简体中文](README.zh-CN.md#login) · [Back to contents](#guide-index)
 
-Guideline 2.1 - Information Need
+<a id="case-667"></a>
 
-Provide an active demo account and login information, plus any other hardware or resources that might be needed to review your app (e.g. a sample QR code)
+### Social login
 
-翻译: 
+The cited version of guideline 4.8 discussed an equivalent Sign in with Apple option for apps relying exclusively on social or third-party login for the primary account.
 
-指南2.1 - 所需信息
+<details>
+<summary>Read the archived message</summary>
 
-提供有效的演示帐户和登录信息，以及审查您的应用程序可能需要的任何其他硬件或资源（例如示例二维码）
+> 4.8 Sign in with Apple: Apps that exclusively use a third-party or social login service (such as Facebook Login, Google Sign-In, Sign in with Twitter, Sign In with LinkedIn, Login with Amazon, or WeChat Login) to set up or authenticate the user’s primary account with the app must also offer Sign in with Apple as an equivalent option.
 
-***
+</details>
 
-### 区块链应用
+<a id="case-677"></a>
 
-中国区
+### Button placement
 
-- 需要中心化的账号体系
+Review found the Apple option hard to locate. Put equivalent options together on the login screen and give them comparable size and prominence.
 
-***
+<details>
+<summary>Read the archived message</summary>
 
-### 金融类
+> **Guideline 4.0 - Design**
+>
+> Your app offers Sign in with Apple as a login option but does not use the appropriate Sign in with Apple button design, placement, and/or user interface elements. Specifically:
+>
+> • Sign in with Apple is not displayed in the app as an equivalent option for logging in. Sign in with Apple buttons should have a similar design as the buttons for other log in options, and the button should not be placed on separate pages or otherwise hidden.
+>
+> **Next Steps**
+>
+> Please revise the Sign in with Apple buttons in your app so that they are compliant with the App Store Review Guidelines and the Sign in With Apple Human Interface Guidelines.
+>
+> Resources
+>
+> For information on implementing Sign in with Apple in your app:
+>
+> • Review Displaying Sign in with Apple Buttons if your sign in process happens in a browser.
+>
+> • Review the Sign in with Apple Human Interface Guidelines for an overview of design and formatting recommendations for Sign in with Apple.
+>
+> Please see attached screenshot for details.
 
-- 理财类产品需要理财资质证明
+</details>
 
-***
+<a id="case-763"></a>
 
-- 名字跟开发者账号挂钩
+### Guest access
 
-***
+Review objected to registration for features independent of an account. The author considered a Skip button and ultimately removed mandatory login.
 
-### VPN类型
+<details>
+<summary>Read the archived message</summary>
 
-- 条款见：通用条款 —— 5.4 VPN App（https://developer.apple.com/cn/app-store/review/guidelines/）
+> **Guideline 5.1.1 - Legal - Privacy - Data Collection and Storage**
+>
+> We noticed that your app requires users to register with personal information to access non account-based features. Apps cannot require user registration prior to allowing access to app content and features that are not associated specifically to the user.
+>
+> **Next Steps**
+>
+> User registration that requires the sharing of personal information must be optional or tied to account-specific functionality. Additionally, the requested information must be relevant to the features.Please see attached screenshot for details.
 
-***
+</details>
 
-- 中国要求所有VPN应用的开发商都需要获得VPN许可证（电信增值业务 VPN的牌照）见：https://zh.wikipedia.org/wiki/中国区App_Store下架VPN应用事件
+<a id="case-1024"></a>
 
-***
+### After Sign in with Apple
 
-### 彩票类
+The app still required a phone number after authentication. The author suggested making unrelated profile fields such as phone number, gender and date of birth optional.
 
-- 中国区彩票不给网上线上销售，动了别人的蛋糕
+<details>
+<summary>Read the archived message</summary>
 
-***
+> **Guideline 5.1.1 - Legal - Privacy - Data Collection and Storage**
+>
+> We noticed that your app requires users to register or log in to access features that are not account-based.
+>
+> Specifically, we were required to provide phone number after using Sign in with Apple.）
 
-- 2018年多款彩票类应用直接不给更新
+</details>
 
-***
+---
 
-- 有抽奖、赌博的活动（凡APP涉及抽奖/比赛/彩票/赌博内容/奖品涉及苹果公司产品）需要限制年龄17+，并且声明活动跟苹果无关
+<a id="hardware"></a>
 
-Guideline 5.3.2 - Legal - Gaming, Gambling, and Lotteries
+## Hardware demos
 
-Your app includes a contest or sweepstakes, but it does not indicate the Apple is not involved in any way with the contest or sweepstakes. Also. it does not enforce an app age rating of 17+.)
+[简体中文](README.zh-CN.md#hardware) · [Back to contents](#guide-index)
 
-翻译: 
+<a id="case-1042"></a>
 
-指南5.3.2-法律-博彩、赌博和彩票
+### A reachable recording
 
-您的应用程序包含竞赛或抽奖活动，但并不表示 Apple 未以任何方式参与竞赛或抽奖活动。还。它不会强制执行 17 岁以上的应用年龄评级。
+The author shared a YouTube link showing the app interacting with its accessory. Check that the reviewer can open the link.
 
-***
+<a id="case-1046"></a>
 
-### 商城
+### Real devices
 
-- APP商品如果是虚拟物品需要走苹果内购渠道
+Film a physical iPhone and the connected equipment together so the reviewer can see the effect of each action.
 
-***
+<a id="case-1050"></a>
 
-- APP内的虚拟商品不可购买后在第三方APP上使用
+### Full walkthrough
 
-***
+Cover features available before and after login. Show the equipment responding throughout the demonstration.
 
-- APP商品如果是实物可走第三方支付渠道，如信用卡，微信、支付宝等支付渠道
+---
 
-***
+<a id="games"></a>
 
-### 支付相关
+## Games
 
-- 有订阅支付功能，但是没有使用条款说明，需要补充条款说明
+[简体中文](README.zh-CN.md#games) · [Back to contents](#guide-index)
 
-Guideline 3.1.2 - Business - Payments - Subscriptions
+<a id="case-661"></a>
 
+### Historical age ratings
 
-We noticed that your app did not meet all the terms and conditions for auto-renewing subscriptions, as specified in Schedule 2, section 3.8(b) of the Paid Applications agreement. 
+The author flagged gambling and violence. The narrower notice below concerned frequent or intense simulated gambling and took effect on August 20, 2019.
 
-We were unable to find the following required item(s) in your app's metadata:
+<details>
+<summary>Read the archived message</summary>
 
-– A functional link to the Terms of Use (EULA)
+> In an effort to open up additional opportunities for developers, we’ve worked with the government of the Republic of Korea on making more apps available on the App Store in the Republic of Korea. And to ensure that our global age rating system continues to help make the App Store safe for kids, apps that feature Frequent/Intense Simulated Gambling will be rated 17+ in all countries and regions starting August 20, 2019.
 
-Next Steps
+</details>
 
-To resolve this issue, please add this missing information. If the above information is present, please reply to this message in App Store Connect to provide details on where to locate it. 
+<a id="case-1058"></a>
 
-If you are using the standard Apple Terms of Use (EULA), you will need to include a link to the Terms of Use in your App Description. If you are using a custom EULA, add it in App Store Connect.
+### Publishing documents
 
-翻译:
+For mainland China, the notes list software copyright documentation, a game publication approval number and an online cultural business permit number.
 
-指南3.1.2-业务-付款-订阅
+<a id="case-1062"></a>
 
-我们注意到，您的应用程序不符合付费应用程序协议附件2第3.8（b）节中规定的自动续订订阅的所有条款和条件。
-我们无法在您的应用的元数据中找到以下必需项目：
-–使用条款（EULA）的功能链接
+### Minors
 
-接下来的步骤
+The notes highlight playtime and anti-addiction controls for minors in online games.
 
-若要解决此问题，请添加此缺少的信息。如果存在上述信息，请在App Store Connect中回复此消息，以提供定位信息的详细信息。
-如果您使用的是标准的苹果使用条款（EULA），您需要在应用程序说明中包含一个指向使用条款的链接。如果您正在使用自定义EULA，请将其添加到App Store Connect中。
+<a id="case-1066"></a>
 
-***
+### Promotions in games
 
-- APP不可以必须使用邀请码、代码、私钥才能解锁某些功能，应该采用内购方式
+The author placed a statement on the event page explaining that Apple had no involvement in the promotion.
 
-Guideline 3.1.1 - Business - Payments - In-App Purchase
+<details>
+<summary>Read the archived message</summary>
 
-Your app unlocks or enables additional functionality with mechanisms such as promo codes, data transfer codes, license keys, augmented reality markers, or QR codes, which is not appropriate for the App Store.
+> **Guideline 5.3.2 - Legal - Gaming, Gambling, and Lotteries**
+>
+> Your app includes a contest or sweepstakes, but it does not indicate the Apple is not involved in any way with the contest or sweepstakes.
 
-邀请码
+</details>
 
-Next Steps
+---
 
-To resolve this issue, please remove this feature from your app.
+<a id="duplicates"></a>
 
-翻译:
+## Duplicate apps
 
-指南3.1.1-业务-支付-应用内购买
+[简体中文](README.zh-CN.md#duplicates) · [Back to contents](#guide-index)
 
-您的应用通过促销代码、数据传输代码、许可证密钥、增强现实标记或二维码等机制解锁或启用附加功能，这些机制不适用于 App Store。
+<a id="case-1082"></a>
 
-邀请码
+### Similar submissions
 
-下一步
+The original discusses changing account details, bundle identifiers, code names and image hashes. The reviewer assessed the feature set. Cosmetic changes, different content or another language did not establish a distinct product.
 
-要解决此问题，请从您的应用中删除此功能。
+<details>
+<summary>Read the archived message</summary>
 
-***
+> **Guideline 4.3 - Design**
+>
+> We noticed that your app provides the same feature set as other apps submitted to the App Store; it simply varies in content or language, which is considered a form of spam.
 
-- APP打赏问题,不能直接红包打赏,提示信息不能直接显示红包内容,只能换成对等的虚拟物品进行打赏
+</details>
 
-Guideline 3.1.1 - Business - Payments - In-App Purchase
+---
 
-We noticed that your app allows users to "tip" the digital content creators in your app with a mechanism other than the in-app purchase API, which is not appropriate for the App Store.
+<a id="enforcement"></a>
 
-Next Steps
+## Account enforcement
 
-To resolve this issue, please revise your app to use the in-app purchase API to pay for these sorts of transactions. Please note that while guideline 3.2.1(vii) of the App Store Review Guidelines allows individual users to give a monetary gift to another individual user without using in-app purchase, that gift must not be connected to or associated at any point in time with receiving digital content or services.
+[简体中文](README.zh-CN.md#enforcement) · [Back to contents](#guide-index)
 
-While the payment system that you have included may conduct the transaction outside of the app, if the purchasable content, functionality, or services are intended to be consumed within the app, they must be purchased through in-app purchase - unless it is of the type referenced in guideline 3.1.3 of the App Store Review Guidelines.
+<a id="case-709"></a>
 
-翻译: 
+### Investigation notice
 
-指南3.1.1-业务-支付-应用内购买
+The author suspected ranking manipulation or a purchased developer account. The message listed possible forms of misleading conduct without confirming the author’s theory.
 
-我们注意到，您的应用程序允许用户使用应用程序内购买API以外的机制向应用程序中的数字内容创建者“小费”，这不适合应用商店。
+<details>
+<summary>Read the archived message</summary>
 
-接下来的步骤
+> We are unable to continue this app's review because your Apple Developer Program account is currently under investigation for not following the App Store Review Guidelines' Developer Code of Conduct.
+>
+> Inaccurately describing an app or service
+>
+> • Misleading app content
+>
+> • Engaging in inauthentic ratings and reviews manipulation
+>
+> • Providing misleading customer support responses
+>
+> • providing misleading responses in Resolution Center
+>
+> • Engaging in misleading purchasing or bait-and-switch schemes
 
-要解决此问题，请修改您的应用程序以使用应用内购买API来支付此类交易。请注意，尽管《应用商店审查指南》第3.2.1（vii）条允许个人用户在不使用应用内购买的情况下向另一个人用户赠送金钱礼物，但该礼物在任何时候都不得与接收数字内容或服务相连接或相关联。
+</details>
 
-虽然您包含的支付系统可能在应用程序之外进行交易，但如果可购买的内容、功能或服务打算在应用程序内消费，则必须通过应用程序内购买来购买，除非是《应用商店审查指南》第3.1.3条中引用的类型。
+<a id="case-1098"></a>
 
-***
+### Removal risks
 
-### 登录相关
+The author reported removals and possible account termination involving pornography, gambling or illegal drugs.
 
-- 当用户使用sign with apple时，登录后不应该去获取用户的手机号、性别、出生年月等信息，需要保护用户的隐私安全。如果需要获取则要提供跳过选项。
+<a id="case-1100"></a>
 
-Guideline 5.1.1 - Legal - Privacy - Data Collection and Storage
+### Account termination
 
-We noticed that your app requires users to register or log in to access features that are not account-based.  
-Specifically, we were required to provide phone number after using Sign in with Apple.）
+Other reported risks included chart manipulation, fake reviews, copyright disputes, fraud and misuse of enterprise distribution.
 
-翻译:
+<a id="case-1102"></a>
 
-指南5.1.1 - 法律-隐私-数据收集和存储
+### Responding to warnings
 
-我们注意到您的应用要求用户注册或登录才能访问非基于帐户的功能。
-具体来说，我们需要在使用 Sign in with Apple 后提供电话号码。
+The author recommended a calm appeal with supporting evidence and warned against transferring a disputed app while the issue was open.
 
-***
+<a id="case-1104"></a>
 
-### 硬件
+### Linked organizations
 
-- 提审硬件相关的软件，需要录制一个演示视频来展示所有功能的交互操作，并且把视频链接上传到youtube上，这样美国审核时能访问
-
-***
-
-- 演示视频里，一定要用真实的设备、苹果手机进行演示，不要使用模拟器
-
-***
-
-- 演示视频里一定要使用所有功能，让苹果了解各个功能的使用情况，登录前、登录后的功能
-
-***
-
-### 游戏
-
-中国区
-
-- 需要游戏著作权、版号、网文号
-
-***
-
-- 网游针对未成年防沉迷系统
-
-***
-
-- 如果APP有博彩类游戏，一定要声明活动与苹果无关，一般就是在活动页面注明本活动跟苹果公司无关
-
-Guideline 5.3.2 - Legal - Gaming, Gambling, and Lotteries
-
-Your app includes a contest or sweepstakes, but it does not indicate the Apple is not involved in any way with the contest or sweepstakes.
-
-翻译:
-
-指南5.3.2 - 法律-博彩、赌博和彩票
-
-游戏、赌博和彩票：您的应用程序包含竞赛或抽奖活动，但并不表示 Apple 未以任何方式参与竞赛或抽奖活动。
-
-***
-
-### 马甲包制作
-
-- 需要修改：账号，IP，名字，包名，方法名，类名，图片名，图片md5
-
-Guideline 4.3 - Design
-
-We noticed that your app provides the same feature set as other apps submitted to the App Store; it simply varies in content or language, which is considered a form of spam.)
-
-翻译:
-
-指南4.3 - 设计
-
-我们注意到您的应用程序提供与提交到 App Store 的其他应用程序相同的功能集；它只是在内容或语言上有所不同，这被视为山寨的一种形式
-
-***
-
-### 惩罚相关
-
-- 苹果对黄赌毒 0容忍，一经过发现，立刻下架，并有可能封号
-
-- 如刷榜、虚假评论、版权纠纷、欺诈行为、企业分发等行为给发现后会给封号
-
-- 遇到苹果的警告邮件，应保持冷静，同时提交申诉邮件，不要转走应用，苹果能追查到，严重时会连锁封号
-
-- 苹果最近的惩罚采用连带制度，如果一个账号加入多个企业组织，很容易因为一个账号被封导致其他账号也一起遭殃。最好一个apple id归属一个组织，同时提审时尽量用不同IP跟机器
+The author worried that shared memberships across developer organizations could expose multiple accounts to enforcement. The notes provide no evidence of how Apple associates accounts.
