@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="236" viewBox="0 0 1200 236" role="img" aria-labelledby="title">
+  <title id="title">AppleGuidelines — App Store review notes</title>
+  <defs>
+    <linearGradient id="base" x2="1" y2=".35">
+      <stop stop-color="#071832"/><stop offset=".58" stop-color="#103573"/><stop offset="1" stop-color="#156fbc"/>
+    </linearGradient>
+    <linearGradient id="page" x2=".5" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#c6e7ff"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32V0H32" stroke="#c0eeff" stroke-opacity=".18" fill="none"/>
+    </pattern>
+    <clipPath id="edge"><rect width="1200" height="236" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="1200" height="236" fill="url(#base)"/>
+    <path d="M600 236 830 0h370v236Z" fill="url(#grid)"/>
+    <g fill="none" stroke="#8ce4ff" stroke-opacity=".32">
+      <circle cx="968" cy="120" r="194"/><circle cx="968" cy="120" r="155"/>
+      <path d="M660 236 896 0m150 236L1200 82"/>
+    </g>
+    <g font-family="Inter, Helvetica, Arial, sans-serif">
+      <text x="65" y="77" font-size="19" font-weight="700" letter-spacing="4" fill="#82e5f8">APP STORE   /   REVIEW NOTES</text>
+      <text x="60" y="164" font-size="80" font-weight="700" letter-spacing="-3" fill="white">AppleGuidelines</text>
+    </g>
+    <g transform="translate(964 118)">
+      <rect x="-72" y="-89" width="144" height="178" rx="21" transform="rotate(-15)" fill="#63e0fa" opacity=".56"/>
+      <rect x="-72" y="-89" width="144" height="178" rx="21" transform="rotate(-5)" fill="#6baaff"/>
+      <g transform="rotate(7)">
+        <rect x="-72" y="-89" width="144" height="178" rx="21" fill="url(#page)"/>
+        <path d="M-44-53H6" stroke="#10529f" stroke-width="12" stroke-linecap="round"/>
+        <path d="M-44-19H42M-44 4H42M-44 27H5M-44 50H-15" stroke="#81b2df" stroke-width="8" stroke-linecap="round"/>
+      </g>
+      <circle cx="65" cy="47" r="46" fill="#073774" stroke="#66f4d7" stroke-width="6"/>
+      <path d="m44 47 14 14 28-30" fill="none" stroke="#66f4d7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
